@@ -20,6 +20,14 @@ test("temple gallery uses its own dataset and lazy-loaded image batches", async 
       body: JSON.stringify(galleryItems),
     });
   });
+  const placeholderSvg =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><rect width="1" height="1" fill="#fff"/></svg>';
+  await page.route("**/images/temple-gallery/**", (route) =>
+    route.fulfill({
+      contentType: "image/svg+xml",
+      body: placeholderSvg,
+    }),
+  );
   await page.route("**/data/gallery.json*", async (route) => {
     requestedUrls.push(route.request().url());
     await route.fulfill({ contentType: "application/json", body: "[]" });
