@@ -42,4 +42,18 @@ describe("temple homepage data", () => {
     expect(Array.isArray(chaturmasGallery)).toBe(true);
     expect(templeGallery).not.toBe(chaturmasGallery);
   });
+
+  it("uses the original Bade Baba photograph for the homepage and temple gallery", () => {
+    const heroPath = path.join(root, "images/temple/badebaba-hero.jpg");
+    const templeGallery = readJson("data/temple-gallery.json");
+
+    expect(fs.existsSync(heroPath)).toBe(true);
+    expect(fs.statSync(heroPath).size).toBeGreaterThan(0);
+    expect(templeGallery).toEqual([
+      expect.objectContaining({
+        fileName: "badebaba-hero.jpg",
+        title: expect.stringContaining("बड़े बाबा"),
+      }),
+    ]);
+  });
 });

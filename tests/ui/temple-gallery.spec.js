@@ -22,7 +22,7 @@ test("temple gallery uses its own dataset and lazy-loaded image batches", async 
   });
   const placeholderSvg =
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><rect width="1" height="1" fill="#fff"/></svg>';
-  await page.route("**/images/temple-gallery/**", (route) =>
+  await page.route("**/images/temple/**", (route) =>
     route.fulfill({
       contentType: "image/svg+xml",
       body: placeholderSvg,
@@ -48,7 +48,7 @@ test("temple gallery uses its own dataset and lazy-loaded image batches", async 
   );
   await expect(page.locator(".gallery-tile img").first()).toHaveAttribute(
     "src",
-    /images\/temple-gallery\//,
+    /images\/temple\//,
   );
 
   await page.locator("#gallery-sentinel").scrollIntoViewIfNeeded();

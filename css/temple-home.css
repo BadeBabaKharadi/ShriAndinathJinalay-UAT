@@ -56,22 +56,18 @@ body[data-site-section="temple"] {
 .temple-title-hindi { margin: 1rem 0 .4rem; font-size: clamp(1.1rem, 2.5vw, 1.45rem); font-weight: 800; }
 .temple-address { margin: 0; color: #6e5b48; }
 .temple-deity-figure { margin: 0; text-align: center; }
-.temple-deity-placeholder {
-  min-height: 300px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: .7rem;
-  padding: 1.5rem;
-  border: 2px dashed #c9a76d;
+.temple-deity-image {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  margin: 0 auto;
   border-radius: 1.25rem;
-  background: radial-gradient(circle at 50% 35%, #fffdf6, #f5e4c3);
-  color: #6b3d20;
+  background: #fff;
+  box-shadow: 0 12px 30px #38271c22;
+  object-fit: contain;
 }
-.temple-deity-symbol { font-size: clamp(4rem, 12vw, 7rem); line-height: 1; }
-.temple-deity-placeholder strong { font-size: 1.5rem; }
-.temple-deity-placeholder small { max-width: 18rem; color: #735d45; }
 .temple-deity-figure figcaption { margin-top: .65rem; color: #715f4d; font-size: .9rem; }
 .temple-date-panel {
   display: grid;
@@ -145,7 +141,6 @@ body[data-site-section="temple"] {
 @media (max-width: 760px) {
   .temple-hero, .temple-date-panel { grid-template-columns: 1fr; }
   .temple-hero { padding: 1.1rem; }
-  .temple-deity-placeholder { min-height: 220px; }
   .chaturmas-entry { align-items: stretch; flex-direction: column; }
   .chaturmas-link { justify-content: center; }
 }

@@ -32,7 +32,15 @@ test("temple homepage identity and announcement", async ({ page }) => {
   ).toBeVisible();
   await expect(page.locator(".announcement-bar")).toBeVisible();
   await expect(page.locator("#announce-text")).not.toBeEmpty();
-  await expect(page.locator(".temple-deity-placeholder")).toBeVisible();
+  const heroImage = page.locator(".temple-deity-image");
+  await expect(heroImage).toBeVisible();
+  await expect(heroImage).toHaveAttribute(
+    "src",
+    "images/temple/badebaba-hero.jpg",
+  );
+  await expect(heroImage).toHaveAttribute("alt", /बड़े बाबा/);
+  await expect(heroImage).toHaveAttribute("loading", "eager");
+  await expect(heroImage).toHaveJSProperty("naturalWidth", 240);
   await expect(page.locator("#footer")).toContainText("ड्रीम्स वीरोदय सोसाइटी");
   await expect(page.locator("#footer")).not.toContainText("2026 Jindharm");
   await expect(page.locator("#footer")).not.toContainText(
