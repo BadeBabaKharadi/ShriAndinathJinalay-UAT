@@ -6,16 +6,40 @@ async function readJson(url) {
   return response.json();
 }
 
+function describeSpecialEvent(entry) {
+  const name = String(entry.special || "");
+  if (entry.specialType === "PARYUSHAN") {
+    return "पर्युषण पर्व आत्मशुद्धि, संयम, तप, स्वाध्याय और क्षमाभाव की साधना का पावन अवसर है। इस अवधि में श्रद्धालु अपनी आत्मा के कल्याण के लिए विशेष धार्मिक साधना करते हैं।";
+  }
+  const descriptions = [];
+  if (name.includes("गर्भ")) descriptions.push("गर्भ कल्याणक तीर्थंकर भगवान के गर्भ में अवतरण की पावन स्मृति है।");
+  if (name.includes("जन्म")) descriptions.push("जन्म कल्याणक तीर्थंकर भगवान के जन्मोत्सव और उनके दिव्य जीवन के स्मरण का पवित्र अवसर है।");
+  if (name.includes("दीक्षा")) descriptions.push("दीक्षा कल्याणक वैराग्य, त्याग और संयम के मार्ग को अपनाने की प्रेरणा देता है।");
+  if (name.includes("केवलज्ञान")) descriptions.push("केवलज्ञान कल्याणक तीर्थंकर भगवान के पूर्ण ज्ञान की प्राप्ति का स्मरण कराता है।");
+  if (name.includes("मोक्ष")) descriptions.push("मोक्ष कल्याणक कर्मबंधन से पूर्ण मुक्ति और सिद्ध पद की प्राप्ति का पावन स्मरण है।");
+  return descriptions.join(" ") || "यह जैन परंपरा का विशेष पावन दिवस है। इस दिन भगवान के गुणों का स्मरण, पूजन और धर्मचिंतन किया जाता है।";
+}
+
+function showSpecialEvent(entry) {
+  const dialog = document.getElementById("calendar-event-dialog");
+  if (!dialog || !entry?.special) return;
+  const date = new Date(entry.date + "T12:00:00");
+  document.getElementById("calendar-event-title").textContent = entry.special.replaceAll(";", " • ");
+  document.getElementById("calendar-event-date").textContent = new Intl.DateTimeFormat("hi-IN", {
+    weekday: "long", day: "numeric", month: "long", year: "numeric"
+  }).format(date);
+  document.getElementById("calendar-event-tithi").textContent = entry.hindiDate || "";
+  document.getElementById("calendar-event-description").textContent = describeSpecialEvent(entry);
+  if (!dialog.open) dialog.showModal();
+}
+
 function renderCalendar(year, monthIndex, entries, todayKey) {
   const grid = document.getElementById("calendar-grid");
   const month = document.getElementById("calendar-month");
   if (!grid || !month) return;
-
   month.textContent = new Intl.DateTimeFormat("hi-IN", {
-    month: "long",
-    year: "numeric",
+    month: "long", year: "numeric"
   }).format(new Date(year, monthIndex, 1));
-
   grid.replaceChildren();
   const cells = buildCalendarDays(year, monthIndex, entries, todayKey);
   for (const cell of cells) {
@@ -26,17 +50,17 @@ function renderCalendar(year, monthIndex, entries, todayKey) {
       grid.append(blank);
       continue;
     }
-
     const button = document.createElement("button");
     button.type = "button";
     button.className = "calendar-day" + (cell.special ? " is-special" : "");
-    button.textContent = String(cell.day);
+    button.textContent = new Intl.NumberFormat("hi-IN").format(cell.day);
     button.dataset.date = cell.dateKey;
     button.setAttribute("role", "gridcell");
     if (cell.isToday) button.setAttribute("aria-current", "date");
     const label = [cell.dateKey, cell.hindiDate, cell.special].filter(Boolean).join(" — ");
     button.setAttribute("aria-label", label);
     if (cell.hindiDate) button.title = cell.hindiDate + (cell.special ? " — " + cell.special : "");
+    if (cell.special) button.addEventListener("click", () => showSpecialEvent(entries.find((entry) => entry.date === cell.dateKey)));
     grid.append(button);
   }
 }
@@ -51,7 +75,6 @@ function renderHighlights(items) {
     grid.append(empty);
     return;
   }
-
   for (const item of items) {
     const card = document.createElement("article");
     card.className = "temple-highlight-card";
@@ -73,50 +96,45 @@ async function loadTempleHome() {
   const englishDate = document.getElementById("english-date");
   const hindiDate = document.getElementById("hindi-date");
   const special = document.getElementById("today-special");
-  const announcement = document.getElementById("announce-text");
+  const dailyThought = document.getElementById("daily-thought");
+  const dailyFestival = document.getElementById("daily-festival");
   const footerLocation = document.getElementById("footer-location");
-
   if (footerLocation) footerLocation.textContent = "ड्रीम्स वीरोदय सोसाइटी, खराड़ी, पुणे";
 
   let calendarEntries = [];
-  try {
-    calendarEntries = await readJson("./data/hindu-calendar.json");
-  } catch (error) {
-    console.error(error);
-  }
-
+  try { calendarEntries = await readJson("./data/hindu-calendar.json"); }
+  catch (error) { console.error("पंचांग लोड नहीं हो सका:", error); }
   const todayEntry = calendarEntries.find((entry) => entry.date === todayKey);
+  const hindiToday = new Intl.DateTimeFormat("hi-IN", {
+    weekday: "long", day: "numeric", month: "long", year: "numeric"
+  }).format(today);
   if (englishDate) {
-    englishDate.textContent = todayEntry?.englishDate || new Intl.DateTimeFormat("en-IN", {
-      day: "2-digit",
-      month: "long",
-      year: "numeric",
-    }).format(today);
+    englishDate.textContent = hindiToday;
     englishDate.dateTime = todayKey;
   }
   if (hindiDate) hindiDate.textContent = todayEntry?.hindiDate || "हिन्दी पंचांग तिथि उपलब्ध नहीं है";
-  if (special) special.textContent = todayEntry?.special || "आज के लिए कोई विशेष पर्व सूचना नहीं है।";
+  if (special) special.textContent = todayEntry?.special || "आज के लिए कोई विशेष पर्व नहीं है।";
+  if (dailyFestival) dailyFestival.textContent = todayEntry?.special
+    ? "आज का विशेष पर्व: " + todayEntry.special.replaceAll(";", " • ")
+    : "आज कोई विशेष पर्व निर्धारित नहीं है।";
 
   try {
     const announcements = await readJson("./data/announcements.json");
     const daily = announcements.find((entry) => entry.date === todayKey);
-    if (announcement && daily?.text) announcement.textContent = daily.text;
+    if (dailyThought) dailyThought.textContent = daily?.text || "आज का सुविचार शीघ्र उपलब्ध होगा।";
   } catch (error) {
-    console.warn("Announcement data unavailable:", error);
+    console.warn("आज का सुविचार उपलब्ध नहीं है:", error);
+    if (dailyThought) dailyThought.textContent = "आज का सुविचार उपलब्ध नहीं है।";
   }
 
   let highlights = [];
-  try {
-    highlights = await readJson("./data/temple-highlights.json");
-  } catch (error) {
-    console.error(error);
-  }
+  try { highlights = await readJson("./data/temple-highlights.json"); }
+  catch (error) { console.error("मंदिर की झलकियाँ लोड नहीं हो सकीं:", error); }
   renderHighlights(highlights);
 
   let displayedMonth = new Date(today.getFullYear(), today.getMonth(), 1);
   const draw = () => renderCalendar(displayedMonth.getFullYear(), displayedMonth.getMonth(), calendarEntries, todayKey);
   draw();
-
   document.getElementById("calendar-prev")?.addEventListener("click", () => {
     displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() - 1, 1);
     draw();
@@ -125,7 +143,9 @@ async function loadTempleHome() {
     displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + 1, 1);
     draw();
   });
+  document.getElementById("calendar-event-close")?.addEventListener("click", () => {
+    document.getElementById("calendar-event-dialog")?.close();
+  });
 }
-
 window.loadTempleHome = loadTempleHome;
-window.TempleHome = { buildCalendarDays, toDateKey };
+window.TempleHome = { buildCalendarDays, toDateKey, describeSpecialEvent };
