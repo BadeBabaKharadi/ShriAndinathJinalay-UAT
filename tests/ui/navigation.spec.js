@@ -5,14 +5,14 @@ test("temple nav has Home, Daily Schedule and Gallery", async ({ page }) => {
 
   let nav = page.locator(".mobile-bottom-nav");
   await expect(nav.getByRole("link")).toHaveCount(3);
-  await expect(nav.getByRole("link", { name: "Home" })).toHaveAttribute(
+  await expect(nav.getByRole("link", { name: "मुख्य पृष्ठ" })).toHaveAttribute(
     "href",
     "index.html",
   );
   await expect(
-    nav.getByRole("link", { name: "Daily Schedule" }),
+    nav.getByRole("link", { name: "दैनिक कार्यक्रम" }),
   ).toHaveAttribute("href", "dainik-karyakram.html");
-  await expect(nav.getByRole("link", { name: "Gallery" })).toHaveAttribute(
+  await expect(nav.getByRole("link", { name: "चित्रदीर्घा" })).toHaveAttribute(
     "href",
     "temple-gallery.html",
   );
@@ -39,6 +39,18 @@ test("temple homepage links to the 2026 Chaturmas section", async ({
 }) => {
   await page.goto("/index.html");
   await expect(
-    page.getByRole("link", { name: /2026 Chaturmas अनुभाग देखें/ }),
+    page.getByRole("link", { name: /चातुर्मास अनुभाग देखें/ }),
   ).toHaveAttribute("href", "2026.html");
+});
+
+
+test("Chaturmas navigation omits Daily Schedule and returns home", async ({ page }) => {
+  await page.goto("/2026.html");
+  const nav = page.locator(".mobile-bottom-nav");
+  await expect(nav.getByRole("link", { name: "मुख्य पृष्ठ" })).toHaveAttribute("href", "index.html");
+  await expect(nav.getByRole("link", { name: "दैनिक कार्यक्रम" })).toHaveCount(0);
+  await expect(nav.getByRole("link", { name: "कलश" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "चित्रदीर्घा" })).toBeVisible();
+  await nav.getByRole("link", { name: "मुख्य पृष्ठ" }).click();
+  await expect(page).toHaveURL(/\/index\.html$/);
 });
