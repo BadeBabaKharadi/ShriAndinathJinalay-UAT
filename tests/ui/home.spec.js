@@ -15,7 +15,7 @@ test.beforeEach(async ({ page }) => {
       }
     }
 
-    window.Date = FixedDate;
+    globalThis.Date = FixedDate;
   });
 });
 
