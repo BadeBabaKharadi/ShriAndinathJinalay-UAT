@@ -153,3 +153,18 @@ body[data-site-section="temple"] {
 @media (prefers-reduced-motion: reduce) {
   .calendar-day, .chaturmas-link { transition: none; }
 }
+
+
+.temple-daily-thought { margin-top: 1.5rem; padding: clamp(1.1rem, 3vw, 1.6rem); border: 1px solid #ead9bd; border-radius: 1.2rem; background: linear-gradient(135deg, #fffdf8, #fff2d8); box-shadow: 0 8px 24px #38271c0c; }
+.temple-daily-quote { margin: .75rem 0 0; color: #552b1c; font-size: clamp(1.05rem, 2.6vw, 1.35rem); font-weight: 700; line-height: 1.8; }
+.temple-daily-festival { margin: .65rem 0 0; color: #94600c; font-weight: 800; line-height: 1.7; }
+.calendar-event-dialog { width: min(92vw, 34rem); max-width: 34rem; padding: 0; border: 1px solid #d8c6a8; border-radius: 1.2rem; color: var(--temple-ink); box-shadow: 0 18px 55px #21160f40; }
+.calendar-event-dialog::backdrop { background: #21160f99; }
+.calendar-event-dialog-content { position: relative; padding: 1.5rem; }
+.calendar-event-close { position: absolute; top: .6rem; right: .7rem; width: 2.3rem; height: 2.3rem; border: 0; border-radius: 50%; background: #fff1d7; color: #552b1c; font-size: 1.5rem; cursor: pointer; }
+.calendar-event-dialog h2 { max-width: calc(100% - 2.5rem); margin: .2rem 0 .65rem; color: #552b1c; line-height: 1.5; }
+.calendar-event-date, .calendar-event-tithi { margin: .35rem 0; color: #715f4d; font-weight: 700; }
+.calendar-event-description { margin: .8rem 0 0; line-height: 1.85; }
+.chaturmas-page-title { margin: .4rem auto; color: #552b1c; font-size: clamp(1.15rem, 3vw, 1.8rem); text-align: center; }
+.temple-brand-copy small { display: none; }
+@media (max-width: 760px) { .chaturmas-page-title { padding: 0 .75rem .75rem; } }
