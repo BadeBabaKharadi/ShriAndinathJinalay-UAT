@@ -82,7 +82,9 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     const navbarFile = document.body.dataset.siteSection === "temple"
         ? "./components/temple-navbar.html"
-        : "./components/navbar.html";
+        : document.body.dataset.siteSection === "chaturmas"
+          ? "./components/chaturmas-navbar.html"
+          : "./components/navbar.html";
 
     await loadComponent("navbar", navbarFile);
 
