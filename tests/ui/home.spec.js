@@ -110,3 +110,18 @@ test("daily quote and festival are not displayed in the Chaturmas section", asyn
   await expect(page.locator(".chaturmas-page-title")).toHaveCount(1);
   await expect(page.locator(".location-name")).toHaveCount(0);
 });
+
+
+test("combined festival dates explain both Paryushan and Kalyanak", async ({ page }) => {
+  await page.goto("/index.html");
+  for (let month = 0; month < 3; month += 1) {
+    await page.locator("#calendar-prev").click();
+  }
+  await page.locator('#calendar-grid button[data-date="2026-09-19"]').click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText("पर्युषण पर्व");
+  await expect(dialog).toContainText("पुष्पदंत भगवान मोक्ष कल्याणक");
+  await expect(dialog).toContainText("आत्मशुद्धि, संयम, तप, स्वाध्याय और क्षमाभाव");
+  await expect(dialog).toContainText("मोक्ष कल्याणक कर्मबंधन से पूर्ण मुक्ति");
+});
