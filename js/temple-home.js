@@ -8,10 +8,10 @@ async function readJson(url) {
 
 function describeSpecialEvent(entry) {
   const name = String(entry.special || "");
-  if (entry.specialType === "PARYUSHAN") {
-    return "पर्युषण पर्व आत्मशुद्धि, संयम, तप, स्वाध्याय और क्षमाभाव की साधना का पावन अवसर है। इस अवधि में श्रद्धालु अपनी आत्मा के कल्याण के लिए विशेष धार्मिक साधना करते हैं।";
-  }
   const descriptions = [];
+  if (entry.specialType === "PARYUSHAN") {
+    descriptions.push("पर्युषण पर्व आत्मशुद्धि, संयम, तप, स्वाध्याय और क्षमाभाव की साधना का पावन अवसर है। इस अवधि में श्रद्धालु अपनी आत्मा के कल्याण के लिए विशेष धार्मिक साधना करते हैं।");
+  }
   if (name.includes("गर्भ")) descriptions.push("गर्भ कल्याणक तीर्थंकर भगवान के गर्भ में अवतरण की पावन स्मृति है।");
   if (name.includes("जन्म")) descriptions.push("जन्म कल्याणक तीर्थंकर भगवान के जन्मोत्सव और उनके दिव्य जीवन के स्मरण का पवित्र अवसर है।");
   if (name.includes("दीक्षा")) descriptions.push("दीक्षा कल्याणक वैराग्य, त्याग और संयम के मार्ग को अपनाने की प्रेरणा देता है।");
