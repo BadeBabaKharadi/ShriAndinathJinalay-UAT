@@ -1,8 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("temple navigation exposes Home, Daily Schedule and Gallery", async ({
-  page,
-}) => {
+test("temple nav has Home, Daily Schedule and Gallery", async ({ page }) => {
   await page.goto("/index.html");
 
   let nav = page.locator(".mobile-bottom-nav");
@@ -31,10 +29,12 @@ test("temple navigation exposes Home, Daily Schedule and Gallery", async ({
   nav = page.locator(".mobile-bottom-nav");
   await nav.getByRole("link", { name: "Gallery" }).click();
   await expect(page).toHaveURL(/\/temple-gallery\.html$/);
-  await expect(page.getByRole("heading", { name: "मंदिर गैलरी" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "मंदिर गैलरी" }),
+  ).toBeVisible();
 });
 
-test("the temple homepage links to the 2026 Chaturmas subsection", async ({
+test("temple homepage links to the 2026 Chaturmas section", async ({
   page,
 }) => {
   await page.goto("/index.html");

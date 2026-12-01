@@ -1,15 +1,12 @@
 import { describe, expect, it } from "vitest";
-import {
-  buildCalendarDays,
-  toDateKey,
-} from "../../js/temple-calendar.mjs";
+import { buildCalendarDays, toDateKey } from "../../js/temple-calendar.mjs";
 
 describe("temple Panchang calendar helpers", () => {
-  it("formats local calendar dates as stable YYYY-MM-DD keys", () => {
+  it("formats local calendar dates as YYYY-MM-DD keys", () => {
     expect(toDateKey(new Date(2026, 11, 1))).toBe("2026-12-01");
   });
 
-  it("places the first day on the correct weekday and attaches Panchang details", () => {
+  it("places day one correctly and attaches Panchang details", () => {
     const entries = [
       {
         date: "2026-12-01",
@@ -36,8 +33,8 @@ describe("temple Panchang calendar helpers", () => {
   it("supports leap-year February without dropping a day", () => {
     const cells = buildCalendarDays(2028, 1, [], "2028-02-29");
     expect(cells.filter(Boolean)).toHaveLength(29);
-    expect(cells.find((cell) => cell?.dateKey === "2028-02-29").isToday).toBe(
-      true,
-    );
+    expect(
+      cells.find((cell) => cell?.dateKey === "2028-02-29").isToday,
+    ).toBe(true);
   });
 });

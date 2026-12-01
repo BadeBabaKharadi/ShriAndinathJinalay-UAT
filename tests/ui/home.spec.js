@@ -19,9 +19,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test("temple homepage presents the temple identity and keeps the announcement", async ({
-  page,
-}) => {
+test("temple homepage identity and announcement", async ({ page }) => {
   await page.goto("/index.html");
 
   await expect(page).toHaveTitle(
@@ -37,12 +35,12 @@ test("temple homepage presents the temple identity and keeps the announcement", 
   await expect(page.locator(".temple-deity-placeholder")).toBeVisible();
   await expect(page.locator("#footer")).toContainText("ड्रीम्स वीरोदय सोसाइटी");
   await expect(page.locator("#footer")).not.toContainText("2026 Jindharm");
-  await expect(page.locator("#footer")).not.toContainText("जिनधर्म आराधना चातुर्मास");
+  await expect(page.locator("#footer")).not.toContainText(
+    "जिनधर्म आराधना चातुर्मास",
+  );
 });
 
-test("today's Hindi Panchang date and interactive month calendar are correct", async ({
-  page,
-}) => {
+test("today's Hindi date and calendar", async ({ page }) => {
   await page.goto("/index.html");
 
   await expect(page.locator("#hindi-date")).toHaveText("मार्गशीर्ष कृष्ण अष्टमी");
@@ -61,12 +59,14 @@ test("today's Hindi Panchang date and interactive month calendar are correct", a
   ).toHaveCount(1);
 });
 
-test("temple highlights explicitly record both Diksha ceremonies on Sharad Poornima", async ({
+test("Sharad Poornima highlight records both Diksha ceremonies", async ({
   page,
 }) => {
   await page.goto("/index.html");
 
-  const highlights = page.locator("#temple-highlights-grid .temple-highlight-card");
+  const highlights = page.locator(
+    "#temple-highlights-grid .temple-highlight-card",
+  );
   await expect(highlights).toHaveCount(1);
   await expect(highlights).toContainText("दो दीक्षा समारोह");
   await expect(highlights).toContainText("शरद पूर्णिमा");
