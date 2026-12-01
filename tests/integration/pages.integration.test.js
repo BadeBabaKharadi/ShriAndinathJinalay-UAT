@@ -11,6 +11,9 @@ describe("website entry points", () => {
       "team.html",
       "kalash.html",
       "admin-7x9p2.html",
+      "pratibha-samman.html",
+      "october-event-registration.html",
+      "booth-registration.html",
     ];
 
     for (const file of expected) {
@@ -21,16 +24,10 @@ describe("website entry points", () => {
   });
 
   it("does not publish retired registration or coordinator pages", () => {
-    for (const file of [
-      "registration.html",
-      "coordinator-7x9p2.html",
-      "pratibha-samman.html",
-      "october-event-registration.html",
-      "booth-registration.html",
-    ]) {
+    for (const file of ["registration.html", "coordinator-7x9p2.html"]) {
       expect(
         fs.existsSync(path.join(root, file)),
-        file + " should be removed",
+        `${file} should be removed`,
       ).toBe(false);
     }
   });
