@@ -36,7 +36,7 @@ test("temple homepage identity and announcement", async ({ page }) => {
   await expect(heroImage).toBeVisible();
   await expect(heroImage).toHaveAttribute(
     "src",
-    "images/temple/badebaba-hero.jpg",
+    /\/images\/temple\/badebaba-hero\.jpg$/,
   );
   await expect(heroImage).toHaveAttribute("alt", /बड़े बाबा/);
   await expect(heroImage).toHaveAttribute("loading", "eager");
