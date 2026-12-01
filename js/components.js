@@ -80,10 +80,11 @@ document.addEventListener("DOMContentLoaded", async function () {
     // Load navbar
     // ----------------------------------------
 
-    await loadComponent(
-        "navbar",
-        "./components/navbar.html"
-    );
+    const navbarFile = document.body.dataset.siteSection === "temple"
+        ? "./components/temple-navbar.html"
+        : "./components/navbar.html";
+
+    await loadComponent("navbar", navbarFile);
 
 
     // ----------------------------------------
@@ -127,12 +128,10 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     }
 
-    if (typeof loadHomeData === "function") {
+    if (typeof window.loadTempleHome === "function") {
+        await window.loadTempleHome();
+    } else if (typeof loadHomeData === "function") {
         await loadHomeData();
-    }
-
-    if (typeof loadTodayShravak === "function") {
-        await loadTodayShravak();
     }
 
 });
