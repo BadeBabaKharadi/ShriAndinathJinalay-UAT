@@ -1,30 +1,74 @@
 import { expect, test } from "@playwright/test";
 
-test("the current Chaturmas home page is reachable and shows its primary content", async ({
-  page,
-}) => {
-  await page.goto("/index.html");
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    const NativeDate = Date;
+    const fixedTime = new NativeDate("2026-12-01T12:00:00+05:30").getTime();
 
-  await expect(page).toHaveTitle(/जिनधर्म आराधना चातुर्मास २०२६/);
-  await expect(page.locator("h1")).toContainText("जिनधर्म आराधना");
-  await expect(
-    page.locator(".home-registration-card, #registration-closed-modal"),
-  ).toHaveCount(0);
+    class FixedDate extends NativeDate {
+      constructor(...args) {
+        super(...(args.length ? args : [fixedTime]));
+      }
+
+      static now() {
+        return fixedTime;
+      }
+    }
+
+    window.Date = FixedDate;
+  });
 });
 
-test("daily highlights populate date and fallback content even when optional daily data is unavailable", async ({
+test("temple homepage presents the temple identity and keeps the announcement", async ({
   page,
 }) => {
-  await page.route("**/data/announcements.json*", (route) =>
-    route.fulfill({ status: 503, body: "temporarily unavailable" }),
-  );
-  await page.route("**/data/hindu-calendar.json*", (route) =>
-    route.fulfill({ status: 503, body: "temporarily unavailable" }),
-  );
-
   await page.goto("/index.html");
 
-  await expect(page.locator("#todays-date")).not.toBeEmpty();
-  await expect(page.locator("#todays-shrav")).not.toBeEmpty();
-  await expect(page.locator("#todays-announcement")).not.toBeEmpty();
+  await expect(page).toHaveTitle(
+    /Shri 1008 Aadinath Digambar Jain Mandir Kharadi Pune/,
+  );
+  await expect(
+    page.getByRole("heading", {
+      name: "Shri 1008 Aadinath Digambar Jain Mandir Kharadi Pune",
+    }),
+  ).toBeVisible();
+  await expect(page.locator(".announcement-bar")).toBeVisible();
+  await expect(page.locator("#announce-text")).not.toBeEmpty();
+  await expect(page.locator(".temple-deity-placeholder")).toBeVisible();
+  await expect(page.locator("#footer")).toContainText("ड्रीम्स वीरोदय सोसाइटी");
+  await expect(page.locator("#footer")).not.toContainText("2026 Jindharm");
+  await expect(page.locator("#footer")).not.toContainText("जिनधर्म आराधना चातुर्मास");
+});
+
+test("today's Hindi Panchang date and interactive month calendar are correct", async ({
+  page,
+}) => {
+  await page.goto("/index.html");
+
+  await expect(page.locator("#hindi-date")).toHaveText("मार्गशीर्ष कृष्ण अष्टमी");
+  await expect(page.locator("#english-date")).toHaveAttribute(
+    "datetime",
+    "2026-12-01",
+  );
+  await expect(
+    page.locator('#calendar-grid button[data-date="2026-12-01"]'),
+  ).toHaveAttribute("aria-current", "date");
+
+  await page.locator("#calendar-next").click();
+  await expect(page.locator("#calendar-month")).toContainText("जनवरी");
+  await expect(
+    page.locator('#calendar-grid button[data-date="2027-01-01"]'),
+  ).toHaveCount(1);
+});
+
+test("temple highlights explicitly record both Diksha ceremonies on Sharad Poornima", async ({
+  page,
+}) => {
+  await page.goto("/index.html");
+
+  const highlights = page.locator("#temple-highlights-grid .temple-highlight-card");
+  await expect(highlights).toHaveCount(1);
+  await expect(highlights).toContainText("दो दीक्षा समारोह");
+  await expect(highlights).toContainText("शरद पूर्णिमा");
+  await expect(highlights).toContainText("25 अक्टूबर 2026");
 });

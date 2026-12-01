@@ -1,5 +1,4 @@
 // Shared date, announcement and Hindu-calendar helpers.
-// Shravak Shreshthi data is intentionally no longer part of the daily home page.
 
 const ANNOUNCEMENT_DATA_URL = "./data/announcements.json";
 const HINDU_CALENDAR_DATA_URL = "./data/hindu-calendar.json";
@@ -10,8 +9,9 @@ let hinduCalendarDataCache = null;
 function normalizeDate(value) {
   if (!value) return null;
   const text = String(value).trim();
-  if (/^\\d{4}-\\d{2}-\\d{2}$/.test(text)) return text;
-  if (/^\\d{4}-\\d{2}-\\d{2}T/.test(text)) return text.slice(0, 10);
+  if (text.length >= 10 && text[4] === "-" && text[7] === "-") {
+    return text.slice(0, 10);
+  }
   const date = new Date(text);
   if (Number.isNaN(date.getTime())) return null;
   const year = date.getFullYear();
@@ -27,9 +27,13 @@ function getTodayDate() {
 async function loadAnnouncementData() {
   if (announcementDataCache) return announcementDataCache;
   const response = await fetch(ANNOUNCEMENT_DATA_URL + "?v=" + Date.now());
-  if (!response.ok) throw new Error("Unable to load announcements data (" + response.status + ")");
+  if (!response.ok) {
+    throw new Error("Unable to load announcements data (" + response.status + ")");
+  }
   const data = await response.json();
-  if (!Array.isArray(data)) throw new Error("announcements.json must contain an array");
+  if (!Array.isArray(data)) {
+    throw new Error("announcements.json must contain an array");
+  }
   announcementDataCache = data.map((item) => ({
     ...item,
     normalizedDate: normalizeDate(item.date),
@@ -52,9 +56,13 @@ async function getAnnouncementByDate(date) {
 async function loadHinduCalendarData() {
   if (hinduCalendarDataCache) return hinduCalendarDataCache;
   const response = await fetch(HINDU_CALENDAR_DATA_URL + "?v=" + Date.now());
-  if (!response.ok) throw new Error("Unable to load Hindu calendar data (" + response.status + ")");
+  if (!response.ok) {
+    throw new Error("Unable to load Hindu calendar data (" + response.status + ")");
+  }
   const data = await response.json();
-  if (!Array.isArray(data)) throw new Error("hindu-calendar.json must contain an array");
+  if (!Array.isArray(data)) {
+    throw new Error("hindu-calendar.json must contain an array");
+  }
   hinduCalendarDataCache = data.map((item) => ({
     ...item,
     normalizedDate: normalizeDate(item.date),

@@ -1,4 +1,4 @@
-name: Deploy Firebase Functions
+name: Validate Firebase Functions (UAT)
 
 on:
   push:
@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: firebase-functions-production
+  group: firebase-functions-uat-validation
   cancel-in-progress: false
 
 jobs:
@@ -37,33 +37,3 @@ jobs:
       - name: Run Functions tests
         working-directory: functions
         run: npm test
-
-  deploy:
-    name: Deploy Registration Functions
-    needs: test
-    runs-on: ubuntu-latest
-    environment: production
-    steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-      - name: Verify Firebase CI token
-        env:
-          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
-          FIRESTORE_DATABASE_ID: jcp-firestore-db-001
-        run: |
-          test -n "$FIREBASE_TOKEN"
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Install Functions dependencies
-        working-directory: functions
-        run: npm ci
-      - name: Deploy Pratibha functions
-        env:
-          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
-          FIRESTORE_DATABASE_ID: jcp-firestore-db-001
-        run: |
-          npx --yes firebase-tools@latest deploy \
-            --project jain-community-platform \
-            --only functions:pratibhaConfig,functions:pratibhaCreate,functions:pratibhaFindByMobile,functions:pratibhaGet,functions:pratibhaUpdate,functions:pratibhaAdminConfig,functions:pratibhaAdminSaveConfig,functions:pratibhaAdminSaveRule,functions:pratibhaAdminDeleteRule,functions:pratibhaAdminStats,functions:pratibhaAdminList,functions:pratibhaAdminGet,functions:pratibhaAdminMedia,functions:pratibhaAdminReview,functions:octoberEventLookup,functions:octoberEventSave,functions:octoberEventVerifyAdmin,functions:octoberEventAdminList,functions:octoberEventAdminAadhaar
