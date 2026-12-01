@@ -3,71 +3,41 @@ import {
   bothMaharajUpdated,
   getChowkaDateBounds,
   isValidChowkaDate,
-  sortChowkaRows,
 } from "../../js/chowka-logic.js";
 
-describe("Chowka Maharaj completion rule", () => {
-  it("returns false when fewer than all three required Maharaj are populated", () => {
+describe("Chowka Maharaj update rule", () => {
+  it("returns false when no Maharaj is populated", () => {
     expect(bothMaharajUpdated([])).toBe(false);
+  });
+
+  it("returns false when only one distinct Maharaj is populated", () => {
     expect(
       bothMaharajUpdated([
         { maharaj: "AjitSagarJi" },
-        { maharaj: "ViditSagarJi" },
-      ]),
-    ).toBe(false);
-    expect(
-      bothMaharajUpdated([
-        { maharaj: "AjitSagarJi" },
-        { maharaj: "ViditSagarJi" },
+        { maharaj: "" },
         { maharaj: "" },
       ]),
     ).toBe(false);
   });
 
-  it("returns true only when Ajit, Vidit, and Vijit Sagar Ji are populated", () => {
+  it("returns true when two distinct Maharaj names are populated", () => {
     expect(
       bothMaharajUpdated([
         { maharaj: "AjitSagarJi" },
-        { maharaj: "ViditSagarJi" },
-        { maharaj: "VijitSagarJi" },
+        { maharaj: "VivekanandSagarJi" },
+        { maharaj: "" },
       ]),
     ).toBe(true);
   });
 
-  it("does not treat duplicate entries as a missing Maharaj", () => {
+  it("does not count the same Maharaj twice", () => {
     expect(
       bothMaharajUpdated([
-        { maharaj: "AjitSagarJi" },
-        { maharaj: "ViditSagarJi" },
-        { maharaj: "ViditSagarJi" },
+        { maharaj: "VivekanandSagarJi" },
+        { maharaj: "VivekanandSagarJi" },
+        { maharaj: "" },
       ]),
     ).toBe(false);
-  });
-
-  it("sorts entries in Ajit, Vidit, Vijit order and preserves other rows afterward", () => {
-    const rows = [
-      { id: "vijit", maharaj: "VijitSagarJi" },
-      { id: "other", maharaj: "Other Maharaj" },
-      { id: "vidit", maharaj: "ViditSagarJi" },
-      { id: "ajit", maharaj: "AjitSagarJi" },
-    ];
-
-    expect(sortChowkaRows(rows).map((row) => row.id)).toEqual([
-      "ajit",
-      "vidit",
-      "vijit",
-      "other",
-    ]);
-  });
-
-  it("recognizes the former Vivekanand name as Vidit Sagar Ji for existing records", () => {
-    expect(
-      bothMaharajUpdated([
-        { maharaj: "१०८ मुनि श्री अजित सागर जी" },
-        { maharaj: "ऐलक श्री विवेकानंद सागर जी" },
-        { maharaj: "१०५ ऐलक श्री विजित सागर जी" },
-      ]),
-    ).toBe(true);
   });
 });
 

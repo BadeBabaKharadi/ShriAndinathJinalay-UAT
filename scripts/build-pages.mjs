@@ -1,4 +1,4 @@
-import { access, cp, mkdir, rm } from "node:fs/promises";
+import { cp, mkdir, rm } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -16,7 +16,10 @@ const publishPaths = [
   "404.html",
   "kalash.html",
   "admin-7x9p2.html",
+  "pratibha-samman.html",
   "pratibha-admin-4f7c9a.html",
+  "october-event-registration.html",
+  "booth-registration.html",
   "booth-admin-2026.html",
   "food-admin-a7f3c9d2e4b6815f.html",
   "stay-admin-b8e1f6a4c9d2730a.html",
@@ -33,16 +36,6 @@ await rm(outputDirectory, { force: true, recursive: true });
 await mkdir(outputDirectory, { recursive: true });
 
 for (const publishPath of publishPaths) {
-  // The UAT Pages site uses the repository subpath and intentionally has no
-  // production custom-domain CNAME. Keep CNAME optional across environments.
-  if (publishPath === "CNAME") {
-    try {
-      await access(path.join(repositoryRoot, publishPath));
-    } catch {
-      continue;
-    }
-  }
-
   await cp(
     path.join(repositoryRoot, publishPath),
     path.join(outputDirectory, publishPath),

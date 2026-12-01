@@ -9,7 +9,6 @@
 
 import {
   bothMaharajUpdated,
-  sortChowkaRows,
   getChowkaDateBounds,
   isValidChowkaDate,
 } from "./chowka-logic.js";
@@ -170,11 +169,11 @@ document.addEventListener("DOMContentLoaded", () => {
        * We need two DISTINCT Maharaj names before the
        * remaining unconfirmed rows become blank.
        */
-      const sortedRows = sortChowkaRows(result.rows);
-      const hasBothMaharajUpdated = bothMaharajUpdated(sortedRows);
+      const hasBothMaharajUpdated =
+        bothMaharajUpdated(result.rows);
 
       tbody.innerHTML =
-        sortedRows
+        result.rows
           .map(
             (row, index) => {
               const confirmed =
@@ -272,7 +271,7 @@ document.addEventListener("DOMContentLoaded", () => {
         detailName.textContent =
           key === "AjitSagarJi"
             ? "१०८ मुनि श्री अजित सागर जी"
-            : "१०८ मुनि श्री विदित सागर जी";
+            : "१०५ ऐलक श्री विवेकानंद सागर जी";
 
         padgahan.innerHTML = placeholder();
 
