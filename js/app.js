@@ -63,7 +63,7 @@ async function loadHomeData() {
 
   if (kalash) kalash.textContent = homeData.kalash || 'कलश स्थापना';
   if (footerLocation) {
-    footerLocation.textContent = homeData.location || 'आदिनाथ जिनालय, खराड़ी, पुणे';
+    footerLocation.textContent = 'ड्रीम्स वीरोदय सोसाइटी, खराड़ी, पुणे';
   }
 
   const fallbackAnnouncement =

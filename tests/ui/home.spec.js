@@ -43,7 +43,9 @@ test("temple homepage identity and announcement", async ({ page }) => {
 test("today's Hindi date and calendar", async ({ page }) => {
   await page.goto("/index.html");
 
-  await expect(page.locator("#hindi-date")).toHaveText("मार्गशीर्ष कृष्ण अष्टमी");
+  await expect(page.locator("#hindi-date")).toHaveText(
+    "मार्गशीर्ष कृष्ण अष्टमी",
+  );
   await expect(page.locator("#english-date")).toHaveAttribute(
     "datetime",
     "2026-12-01",

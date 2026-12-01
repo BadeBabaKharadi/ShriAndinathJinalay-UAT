@@ -31,6 +31,8 @@ test("2026 Chaturmas keeps its navigation and Home returns to the temple homepag
     "team.html",
   );
 
+  await expect(page.locator("#footer")).toContainText("ड्रीम्स वीरोदय सोसाइटी");
+
   await nav.getByRole("link", { name: "Home" }).click();
   await expect(page).toHaveURL(/\/index\.html$/);
 });

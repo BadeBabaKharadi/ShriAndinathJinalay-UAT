@@ -33,8 +33,8 @@ describe("temple Panchang calendar helpers", () => {
   it("supports leap-year February without dropping a day", () => {
     const cells = buildCalendarDays(2028, 1, [], "2028-02-29");
     expect(cells.filter(Boolean)).toHaveLength(29);
-    expect(
-      cells.find((cell) => cell?.dateKey === "2028-02-29").isToday,
-    ).toBe(true);
+    expect(cells.find((cell) => cell?.dateKey === "2028-02-29").isToday).toBe(
+      true,
+    );
   });
 });
