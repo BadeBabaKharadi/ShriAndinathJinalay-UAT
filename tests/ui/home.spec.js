@@ -21,8 +21,14 @@ test.beforeEach(async ({ page }) => {
 
 test("temple homepage identity and announcement", async ({ page }) => {
   await page.goto("/index.html");
-  await expect(page).toHaveTitle(/श्री १००८ आदिनाथ दिगंबर जैन मंदिर, खराड़ी, पुणे/);
-  await expect(page.getByRole("heading", { name: "श्री १००८ आदिनाथ दिगंबर जैन मंदिर, खराड़ी, पुणे" })).toBeVisible();
+  await expect(page).toHaveTitle(
+    /श्री १००८ आदिनाथ दिगंबर जैन मंदिर, खराड़ी, पुणे/,
+  );
+  await expect(
+    page.getByRole("heading", {
+      name: "श्री १००८ आदिनाथ दिगंबर जैन मंदिर, खराड़ी, पुणे",
+    }),
+  ).toBeVisible();
   await expect(page.locator(".announcement-bar")).toBeVisible();
   await expect(page.locator("#announce-text")).not.toBeEmpty();
   await expect(page.locator(".temple-header")).toHaveCount(0);
@@ -52,7 +58,9 @@ test("today's Hindi date and calendar", async ({ page }) => {
   await expect(page.locator('#calendar-grid button[data-date="2027-01-01"]')).toHaveCount(1);
 });
 
-test("Sharad Poornima highlight records both Diksha ceremonies", async ({ page }) => {
+test("Sharad Poornima highlight records both Diksha ceremonies", async ({
+  page,
+}) => {
   await page.goto("/index.html");
   const highlights = page.locator("#temple-highlights-grid .temple-highlight-card");
   await expect(highlights).toHaveCount(1);
@@ -61,7 +69,9 @@ test("Sharad Poornima highlight records both Diksha ceremonies", async ({ page }
   await expect(highlights).toContainText("२५ अक्टूबर २०२६");
 });
 
-test("special calendar dates open an accessible explanation", async ({ page }) => {
+test("special calendar dates open an accessible explanation", async ({
+  page,
+}) => {
   await page.goto("/index.html");
   await page.locator('#calendar-grid button[data-date="2026-12-03"]').click();
   const dialog = page.getByRole("dialog");
@@ -73,7 +83,9 @@ test("special calendar dates open an accessible explanation", async ({ page }) =
   await expect(dialog).not.toBeVisible();
 });
 
-test("daily quote and festival are not displayed in Chaturmas", async ({ page }) => {
+test("daily quote and festival are not displayed in Chaturmas", async ({
+  page,
+}) => {
   await page.goto("/2026.html");
   await expect(page.locator(".announcement-bar")).toHaveCount(0);
   await expect(page.locator("#daily-thought")).toHaveCount(0);
@@ -83,7 +95,9 @@ test("daily quote and festival are not displayed in Chaturmas", async ({ page })
   await expect(page.locator(".location-name")).toHaveCount(0);
 });
 
-test("combined festival dates explain Paryushan and Kalyanak", async ({ page }) => {
+test("combined festival dates explain Paryushan and Kalyanak", async ({
+  page,
+}) => {
   await page.goto("/index.html");
   for (let month = 0; month < 3; month += 1) {
     await page.locator("#calendar-prev").click();
