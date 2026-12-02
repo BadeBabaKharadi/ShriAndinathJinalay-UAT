@@ -44,7 +44,7 @@ test("Chaturmas navigation omits daily programme and returns home", async ({
   await expect(nav.getByRole("link", { name: "कलश" })).toBeVisible();
   await expect(nav.getByRole("link", { name: "चित्रदीर्घा" })).toHaveAttribute(
     "href",
-    "temple-gallery.html",
+    "gallery.html",
   );
   await nav.getByRole("link", { name: "मुख्य पृष्ठ" }).click();
   await expect(page).toHaveURL(/\/index\.html$/);
