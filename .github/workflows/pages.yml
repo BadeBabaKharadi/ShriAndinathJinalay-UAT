@@ -33,10 +33,6 @@ jobs:
         run: npm ci
       - name: Install browser runtime
         run: PLAYWRIGHT_BROWSERS_PATH=0 npx playwright install --with-deps chromium
-      - name: Diagnose Chaturmas test formatting
-        run: |
-          npx prettier tests/ui/chaturmas-routing.spec.js > /tmp/chaturmas-routing.spec.js
-          diff -u tests/ui/chaturmas-routing.spec.js /tmp/chaturmas-routing.spec.js || true
       - name: Run required checks
         run: npm run check
       - name: Run Functions tests
