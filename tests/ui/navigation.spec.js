@@ -17,7 +17,9 @@ test("temple homepage links to the Chaturmas section", async ({ page }) => {
   await expect(page.getByRole("link", { name: /चातुर्मास अनुभाग देखें/ })).toHaveAttribute("href", "2026.html");
 });
 
-test("Chaturmas navigation omits daily programme and returns home", async ({ page }) => {
+test("Chaturmas navigation omits daily programme and returns home", async ({
+  page,
+}) => {
   await page.goto("/2026.html");
   const nav = page.locator(".mobile-bottom-nav");
   await expect(nav.getByRole("link", { name: "मुख्य पृष्ठ" })).toHaveAttribute("href", "index.html");
