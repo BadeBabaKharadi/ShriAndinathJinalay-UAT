@@ -33,10 +33,6 @@ jobs:
         run: npm ci
       - name: Install browser runtime
         run: PLAYWRIGHT_BROWSERS_PATH=0 npx playwright install --with-deps chromium
-      - name: Diagnose navigation test formatting
-        run: |
-          npx prettier tests/ui/navigation.spec.js > /tmp/navigation.spec.js
-          diff -u tests/ui/navigation.spec.js /tmp/navigation.spec.js || true
       - name: Run required checks
         run: npm run check
       - name: Run Functions tests
