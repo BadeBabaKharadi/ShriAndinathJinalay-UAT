@@ -8,7 +8,7 @@ test("2026 Chaturmas keeps its Hindi navigation and Home returns to the temple h
     .getByRole("link", { name: "चातुर्मास अनुभाग देखें" })
     .click();
 
-  await expect(page).toHaveURL(/\\/2026\\.html$/);
+  await expect(page).toHaveURL(/\/2026\.html$/);
   await expect(page).toHaveTitle(/चातुर्मास/);
 
   const nav = page.locator(".mobile-bottom-nav");
@@ -35,7 +35,7 @@ test("2026 Chaturmas keeps its Hindi navigation and Home returns to the temple h
   await expect(page.locator("#footer")).toContainText("ड्रीम्स वीरोदय सोसाइटी");
 
   await nav.getByRole("link", { name: "चित्रदीर्घा" }).click();
-  await expect(page).toHaveURL(/\\/gallery\\.html$/);
+  await expect(page).toHaveURL(/\/gallery\.html$/);
   await expect(page.getByRole("heading", { name: /चित्र दीर्घा/ })).toBeVisible();
 
   const galleryNav = page.locator(".mobile-bottom-nav");
@@ -48,7 +48,7 @@ test("2026 Chaturmas keeps its Hindi navigation and Home returns to the temple h
   ).toHaveCount(0);
 
   await galleryNav.getByRole("link", { name: "मुख्य पृष्ठ" }).click();
-  await expect(page).toHaveURL(/\\/index\\.html$/);
+  await expect(page).toHaveURL(/\/index\.html$/);
 });
 
 test("all Chaturmas content pages use the Hindi navigation without a daily programme link", async ({
