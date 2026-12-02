@@ -4,9 +4,7 @@ test("2026 Chaturmas keeps its Hindi navigation and Home returns to the temple h
   page,
 }) => {
   await page.goto("/index.html");
-  await page
-    .getByRole("link", { name: "चातुर्मास अनुभाग देखें" })
-    .click();
+  await page.getByRole("link", { name: "चातुर्मास अनुभाग देखें" }).click();
 
   await expect(page).toHaveURL(/\/2026\.html$/);
   await expect(page).toHaveTitle(/चातुर्मास/);
@@ -36,13 +34,14 @@ test("2026 Chaturmas keeps its Hindi navigation and Home returns to the temple h
 
   await nav.getByRole("link", { name: "चित्रदीर्घा" }).click();
   await expect(page).toHaveURL(/\/gallery\.html$/);
-  await expect(page.getByRole("heading", { name: /चित्र दीर्घा/ })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /चित्र दीर्घा/ }),
+  ).toBeVisible();
 
   const galleryNav = page.locator(".mobile-bottom-nav");
-  await expect(galleryNav.getByRole("link", { name: "मुख्य पृष्ठ" })).toHaveAttribute(
-    "href",
-    "index.html",
-  );
+  await expect(
+    galleryNav.getByRole("link", { name: "मुख्य पृष्ठ" }),
+  ).toHaveAttribute("href", "index.html");
   await expect(
     galleryNav.getByRole("link", { name: /दैनिक कार्यक्रम|कार्यक्रम/ }),
   ).toHaveCount(0);
@@ -54,19 +53,22 @@ test("2026 Chaturmas keeps its Hindi navigation and Home returns to the temple h
 test("all Chaturmas content pages use the Hindi navigation without a daily programme link", async ({
   page,
 }) => {
-  for (const route of ["/2026.html", "/kalash.html", "/gallery.html", "/team.html"]) {
+  for (const route of [
+    "/2026.html",
+    "/kalash.html",
+    "/gallery.html",
+    "/team.html",
+  ]) {
     await page.goto(route);
     const nav = page.locator(".mobile-bottom-nav");
 
-    await expect(nav.getByRole("link", { name: "मुख्य पृष्ठ" })).toHaveAttribute(
-      "href",
-      "index.html",
-    );
+    await expect(
+      nav.getByRole("link", { name: "मुख्य पृष्ठ" }),
+    ).toHaveAttribute("href", "index.html");
     await expect(nav.getByRole("link", { name: "कलश" })).toBeVisible();
-    await expect(nav.getByRole("link", { name: "चित्रदीर्घा" })).toHaveAttribute(
-      "href",
-      "gallery.html",
-    );
+    await expect(
+      nav.getByRole("link", { name: "चित्रदीर्घा" }),
+    ).toHaveAttribute("href", "gallery.html");
     await expect(nav.getByRole("link", { name: "मुनि संघ" })).toHaveAttribute(
       "href",
       "team.html",
