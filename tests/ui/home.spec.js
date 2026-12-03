@@ -103,20 +103,32 @@ test("special calendar dates open an accessible explanation", async ({
   await expect(dialog).not.toBeVisible();
 });
 
-test("festival takes priority over the daily quote in the announcement banner", async ({ page }) => {
-  await page.addInitScript(() => {
-    const fixedTime = new Date("2026-12-03T12:00:00+05:30").getTime();
-    class FixedDate extends Date {
-      constructor(...args) { super(...(args.length ? args : [fixedTime])); }
-      static now() { return fixedTime; }
-    }
-    globalThis.Date = FixedDate;
-  });
-  await page.goto("/index.html");
-  await expect(page.locator("#announce-text")).toHaveText(
-    "आज का विशेष पर्व: महावीर स्वामी दीक्षा कल्याणक",
-  );
-});
+test(
+  "festival takes priority over the daily quote in the announcement banner",
+  async ({ page }) => {
+    await page.addInitScript(() => {
+      const NativeDate = Date;
+      const fixedTime = new NativeDate("2026-12-03T12:00:00+05:30").getTime();
+
+      class FixedDate extends NativeDate {
+        constructor(...args) {
+          super(...(args.length ? args : [fixedTime]));
+        }
+
+        static now() {
+          return fixedTime;
+        }
+      }
+
+      globalThis.Date = FixedDate;
+    });
+
+    await page.goto("/index.html");
+    await expect(page.locator("#announce-text")).toHaveText(
+      "आज का विशेष पर्व: महावीर स्वामी दीक्षा कल्याणक",
+    );
+  },
+);
 
 test("daily quote and festival are not displayed in Chaturmas", async ({
   page,
