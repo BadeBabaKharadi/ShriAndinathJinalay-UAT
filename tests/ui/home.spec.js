@@ -49,10 +49,10 @@ test("temple homepage identity and announcement", async ({ page }) => {
     "जिनधर्म आराधना चातुर्मास",
   );
   await expect(page.locator("html")).toHaveAttribute("lang", "hi");
-  await expect(page.locator("#daily-thought-title")).toHaveText(
-    "आज का सुविचार एवं विशेष पर्व",
+  await expect(page.locator("#announce-text")).toHaveText(
+    "आज का सुविचार: चातुर्मास में प्रतिदिन कुछ समय आत्मचिंतन के लिए निकालें।",
   );
-  await expect(page.locator("#daily-thought")).not.toBeEmpty();
+  await expect(page.locator("#daily-thought")).toHaveCount(0);
 });
 
 test("today's Hindi date and calendar", async ({ page }) => {
@@ -101,6 +101,21 @@ test("special calendar dates open an accessible explanation", async ({
   await expect(dialog).toContainText("मार्गशीर्ष कृष्ण दशमी");
   await dialog.getByRole("button", { name: "बंद करें" }).click();
   await expect(dialog).not.toBeVisible();
+});
+
+test("festival takes priority over the daily quote in the announcement banner", async ({ page }) => {
+  await page.addInitScript(() => {
+    const fixedTime = new Date("2026-12-03T12:00:00+05:30").getTime();
+    class FixedDate extends Date {
+      constructor(...args) { super(...(args.length ? args : [fixedTime])); }
+      static now() { return fixedTime; }
+    }
+    globalThis.Date = FixedDate;
+  });
+  await page.goto("/index.html");
+  await expect(page.locator("#announce-text")).toHaveText(
+    "आज का विशेष पर्व: महावीर स्वामी दीक्षा कल्याणक",
+  );
 });
 
 test("daily quote and festival are not displayed in Chaturmas", async ({
